@@ -1,0 +1,24 @@
+{
+  "name": "exerc-cios-de-node-e-api",
+  "version": "1.0.0",
+  "description": "Repositório para os exercicíos em Node e Api",
+  "homepage": "https://github.com/mariasteles/Exerc-cios-de-Node-e-Api#readme",
+  "bugs": {
+    "url": "https://github.com/mariasteles/Exerc-cios-de-Node-e-Api/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mariasteles/Exerc-cios-de-Node-e-Api.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

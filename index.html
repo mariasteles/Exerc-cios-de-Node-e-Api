@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Integração Front + Express</title>
+</head>
+<body>
+
+    <h2>Gerenciador de Produtos</h2>
+    
+    <button onclick="carregarProdutos()">Carregar Produtos</button>
+
+    <ul id="lista-produtos"></ul>
+
+    <script>
+        async function carregarProdutos() {
+            try {
+                // Requisito 2: Usar fetch() para buscar a rota GET /produtos
+                const resposta = await fetch('http://localhost:3000/produtos');
+                const dados = await resposta.json();
+
+                const lista = document.getElementById('lista-produtos');
+                lista.innerHTML = ''; // Limpa a lista antes de carregar
+
+                // Mapeia os produtos e adiciona na tela
+                dados.forEach(produto => {
+                    const item = document.createElement('li');
+                    item.textContent = `${produto.nome} - R$ ${produto.preco}`;
+                    lista.appendChild(item);
+                });
+
+            } catch (erro) {
+                console.error("Erro ao buscar produtos:", erro);
+                alert("Erro ao conectar com o servidor!");
+            }
+        }
+    </script>
+</body>
+</html>
